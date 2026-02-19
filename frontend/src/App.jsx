@@ -1,35 +1,40 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import Book from './Book' // Import our new sub-component
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+    // 1. Initial data representing what we might get from Spring Boot
+    const [books, setBooks] = useState([
+        { id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald", price: 15.99 },
+        { id: 2, title: "1984", author: "George Orwell", price: 12.50 },
+        { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", price: 20.00 }
+    ]);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    // 2. Logic to handle selling a specific book
+    const handleSell = (bookId) => {
+        console.log("Selling book ID:", bookId);
+        // Real logic would go here, but for now just an alert
+        alert("Sold book with ID: " + bookId);
+    };
+
+    return (
+        <div className="app-container">
+            <h1>Bookstore Inventory</h1>
+            <div className="book-list">
+                {/* 3. The Loop: Mapping the array to Components */}
+                {books.map((b) => (
+                    <Book
+                        key={b.id}
+                        id={b.id}
+                        title={b.title}
+                        author={b.author}
+                        price={b.price}
+                        onSell={handleSell}
+                    />
+                ))}
+            </div>
+        </div>
+    )
 }
 
 export default App
